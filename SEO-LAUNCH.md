@@ -5,7 +5,7 @@ Live mode is one switch. Do these in order.
 
 ## 1. Replace every DRAFT and placeholder item first
 The live build refuses to run while any remain (`scripts/live-guard.mjs` scans `app/`, `components/` and `lib/`
-for `DRAFT`, `TODO`, `placeholder` and `Photo: ` markers). Run `grep -rn "DRAFT\|TODO" app components lib` for the list,
+for `DRAFT` and `TODO` comments, uses of `<PlaceholderPhoto`, `Photo: ` labels and placeholder review text). Run `grep -rn "DRAFT\|TODO" app components lib` for the list,
 or read "For Charlie to confirm" in the final report.
 
 ## 2. Flip the switch in Vercel
