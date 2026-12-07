@@ -39,24 +39,24 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_78%_38%,oklch(94%_0.041_80/0.7),transparent_70%)]"
       />
-      <div className="container-x relative grid items-center gap-x-10 gap-y-8 pt-6 pb-16 md:pt-14 lg:grid-cols-12 lg:pt-16 lg:pb-28">
+      <div className="container-x relative grid items-center gap-x-10 gap-y-5 pt-4 md:gap-y-8 pb-16 md:pt-14 lg:grid-cols-12 lg:pt-16 lg:pb-28">
         <div className="flex flex-col lg:col-span-6">
           <h1 id="hero-title" className="font-display">
             <span className="label font-sans">Plumber, boiler and HVAC service in Hyattsville, MD</span>
-            <span className="mt-4 block text-display font-semibold tracking-[-0.02em] text-ink md:mt-6">
+            <span className="mt-3 block text-display font-semibold tracking-[-0.02em] text-ink md:mt-6">
               <span className="block">{business.lines.heroA}</span>
               <span className="block font-medium italic">{business.lines.heroB}</span>
             </span>
           </h1>
-          <p className="measure mt-5 text-lead text-ink md:mt-7">
-            Charlie Hibbard has spent <strong className="font-semibold">more than 50 years in the trade</strong>. Steam heat, boilers, tankless water heaters,
-            plumbing and AC for homes and buildings across Prince George&apos;s, Montgomery and DC.
+          <p className="measure mt-4 text-lead text-ink md:mt-7">
+            <strong className="font-semibold">We are boiler experts.</strong> Steam heat, tankless water heaters, plumbing and AC for homes and
+            buildings across Prince George&apos;s, Montgomery and DC.
           </p>
 
           <HeroIcons className="order-last mt-5 md:order-none md:mt-8" />
 
           {/* Phones: call first, text beside it */}
-          <div className="mt-6 md:hidden" data-hero-cta>
+          <div className="mt-5 md:hidden" data-hero-cta>
             <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.4fr_1fr]">
               <a href={business.phone.tel} className="btn btn-primary px-4">
                 <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
@@ -119,7 +119,7 @@ export function Hero() {
           </figure>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="max-md:order-first lg:col-span-6">
           <HeroWindow />
         </div>
       </div>

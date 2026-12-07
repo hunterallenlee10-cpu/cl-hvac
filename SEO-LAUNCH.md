@@ -6,7 +6,7 @@ Live mode is one switch. Do these in order.
 ## 1. Replace every DRAFT and placeholder item first
 The live build refuses to run while any remain (`scripts/live-guard.mjs` scans `app/`, `components/` and `lib/`
 for `DRAFT` and `TODO` comments, uses of `<PlaceholderPhoto`, `Photo: ` labels and placeholder review text). Run `grep -rn "DRAFT\|TODO" app components lib` for the list,
-or read "For Charlie to confirm" in the final report.
+or read the "to confirm" list in the final report.
 
 ## 2. Flip the switch in Vercel
 - Set `NEXT_PUBLIC_SITE_MODE=live`.
@@ -47,7 +47,7 @@ Copy the exact `/site/...` paths from Search Console or the old sitemap before l
 - [ ] Confirm the host's bot protection (Vercel firewall, any challenge mode) is not blocking Googlebot, Bingbot or AI search crawlers. Live `robots.txt` allows all crawlers.
 - [ ] Redirect or retire the preview address so it does not compete with the real domain.
 
-## 6. One honest line for Charlie
+## 6. One honest line for the business
 The site is technically complete: fast, accessible, one clear page per service, correct structured data.
 From here, ranking depends mostly on your Google profile, more recent reviews, links from other sites and
 consistent listings, not on the website.
