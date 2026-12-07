@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, MessageSquareText, Phone } from "lucide-react";
 import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { reviews } from "@/lib/reviews";
 import { DropIcon, SnowflakeIcon, SunIcon } from "@/components/icons/brand";
 import { RequestButton } from "@/components/ServiceRequest/RequestButton";
 import { HeroWindow } from "./HeroWindow";
@@ -103,6 +104,19 @@ export function Hero() {
             </li>
             <li>{business.hours.short}</li>
           </ul>
+
+          {/* Real proof on the first phone screens: one line of a real Google review, word for word. */}
+          <figure className="mt-4 text-label md:mt-5">
+            <blockquote className="inline font-display text-[1.0625rem] text-ink italic">
+              <span aria-hidden className="mr-1 font-display text-[1.5rem] leading-none text-brass not-italic">
+                &ldquo;
+              </span>
+              {reviews.adia.quote.split(". ")[0]}.&rdquo;
+            </blockquote>{" "}
+            <figcaption className="inline text-muted">
+              {reviews.adia.name}, Google review, {reviews.adia.year}
+            </figcaption>
+          </figure>
         </div>
 
         <div className="lg:col-span-6">
