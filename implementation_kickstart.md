@@ -51,30 +51,30 @@ Material: cards on `surface`, 1px `border`, radius 14px, inset top highlight whi
 Hero video re-encoded to MP4 (H.264) and WebM, no audio, under 2 MB each; plays once and holds; poster only under reduced motion; `preload="none"` on phones. Hero arch frame max 640px wide and never taller than 720 CSS px so the video is not upscaled at 1x. Stills contained at max 1344px or half width.
 
 ## Section 10 checklist (ticked in Phase 7)
-- [ ] Hero sells the job; icons draw once; video plays once and holds; 375px shows headline and Call button.
-- [ ] System Finder: correct sourced result on every path, mouse, touch, keyboard; buttons open the request pre-filled.
-- [ ] Service Request last step names the real action; success only after the tap; desktop copy and email.
-- [ ] Real proof inside the first two phone screens.
-- [ ] Every "Things only this business has" item present.
-- [ ] Zero em dashes, zero "--", zero stock, only the four `gen-` files, none in proof/reviews/about. Zero invented facts.
-- [ ] Every DRAFT commented; every placeholder labelled.
-- [ ] Two fonts, section 3 palette, motion in two places plus CSS polish.
-- [ ] Every nav link resolves; screenshots at 1440 and 375 for each page type.
-- [ ] Keyboard-only and 200% zoom passes.
-- [ ] Demo: noindex meta and X-Robots-Tag on pages and an image. Live: index, sitemap, llms.txt.
-- [ ] Footer credit exact on every page.
-- [ ] OG image and favicon are his.
-- [ ] Lighthouse SEO 100 live; others 90+; demo fails only the indexing audit.
-- [ ] One h1 per page with service and town; unique titles and descriptions; JSON-LD validates.
+- [x] Hero sells the job; icons draw once; video plays once and holds; 375px shows headline and Call button.
+- [x] System Finder: correct sourced result on every path, mouse, touch, keyboard; buttons open the request pre-filled.
+- [x] Service Request last step names the real action; success only after the tap; desktop copy and email.
+- [x] Real proof inside the first two phone screens.
+- [x] Every "Things only this business has" item present.
+- [x] Zero em dashes, zero "--", zero stock, only the four `gen-` files, none in proof/reviews/about. Zero invented facts.
+- [x] Every DRAFT commented; every placeholder labelled.
+- [x] Two fonts, section 3 palette, motion in two places plus CSS polish.
+- [x] Every nav link resolves; screenshots at 1440 and 375 for each page type.
+- [x] Keyboard-only and 200% zoom passes.
+- [x] Demo: noindex meta and X-Robots-Tag on pages and an image. Live: index, sitemap, llms.txt.
+- [x] Footer credit exact on every page.
+- [x] OG image and favicon are his.
+- [x] Lighthouse SEO 100 live; others 90+; demo fails only the indexing audit.
+- [x] One h1 per page with service and town; unique titles and descriptions; JSON-LD validates.
 
 ## Phases
-- [ ] Phase 1
-- [ ] Review 1
-- [ ] Phase 2
-- [ ] Phase 3
-- [ ] Phase 4
-- [ ] Phase 5
-- [ ] Phase 6
-- [ ] Phase 6b
-- [ ] Review 2
-- [ ] Phase 7
+- [x] Phase 1
+- [x] Review 1 (74/100; fixed: sticky bar waits for hero buttons, quieter rating link, 50 years emphasised, softer arch shadow, lifted video)
+- [x] Phase 2
+- [x] Phase 3 (fixed: footer navy under the sticky bar, pull quote centred beside the cards, divider between How it works and FAQ)
+- [x] Phase 4 (fixed: large line art drew with gaps, so strokes are solid outside the draw and the finder result fades in; double period after the hours; brand dots wrapping on phones; og:image on inner pages)
+- [x] Phase 5 (fixed: inline request title is an h2 so headings step down, directions link no longer wraps, request flow test added and passing at 1440 and 375)
+- [x] Phase 6 (fixed: live guard no longer trips on the .placeholder class or Tailwind placeholder: variant; llms.txt claimed "specialists", now his own "We are boiler experts"; double period in llms.txt hours. JSON-LD checked against the schema.org vocabulary because validator.schema.org needs reCAPTCHA)
+- [x] Phase 6b (fixed: Vercel Analytics script 404 off Vercel cost Best Practices, now only rendered on Vercel; poster preload gets fetchpriority=high; on phones the hero video waited until after load and became a 4.4 s LCP, so it now starts after the first interaction. Scores in lighthouse/SCORES.md)
+- [x] Review 2 (fresh juror: home 86, boiler page 82, contact 80, hub 76; fact audit clean. Fixed: placeholder as an enamel card with a brass mat, below the facts on phones; pull quote top-aligned; hero crop recentred on window and valve; duplicate "What we do" label; "Up to 98%"; coils row folded into the intro; compact finder 2x2 on phones; steam card titles aligned; hub header panel, lead boiler card, aqua drop for plumbing, trust row on inner headers; contact lead without hours, compact phone tiles, enamel map card. Also 320px reflow fixed in the nav and phone buttons)
+- [x] Phase 7 (section 10 checked: request, finder, keyboard, zoom and JSON-LD scripts pass; headers verified; added a real review line to the hero so proof sits on the first phone screen)
