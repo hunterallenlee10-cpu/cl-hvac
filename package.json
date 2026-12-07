@@ -4,9 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/live-guard.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build && node scripts/check.mjs",
+    "shots": "node scripts/shots.mjs",
+    "lh": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -23,6 +28,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "lighthouse": "^13.7.0",
+    "node-html-parser": "^9.0.14",
     "playwright": "^1.65.2",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",

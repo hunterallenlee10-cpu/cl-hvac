@@ -1,26 +1,435 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* "Enamel & Brass". Built from the logo: navy oval, aqua drop, gold sun. Maroon dropped.
+   Neutrals tinted warm. No pure black or white. Measured pairs only (implementation_kickstart.md). */
+@theme {
+  --color-*: initial;
+  --color-paper: oklch(95.9% 0.013 86.8); /* #F5F1E8 radiator enamel */
+  --color-surface: oklch(99.4% 0.007 88.6); /* #FFFDF8 */
+  --color-ink: oklch(25.3% 0.060 263.8); /* #13213F logo navy */
+  --color-muted: oklch(49.0% 0.044 266.9); /* #55607A */
+  --color-border: oklch(87.5% 0.025 85.8); /* #DDD5C4 */
+  --color-navy: oklch(20.9% 0.059 265.9); /* #0B1633 */
+  --color-aqua: oklch(73.0% 0.125 177.5); /* #2EC1A7 the drop */
+  --color-aqua-deep: oklch(52.6% 0.094 178.3); /* #0E7C6B links on light */
+  --color-brass: oklch(77.0% 0.139 80.0); /* #E2A93B the sun */
+  --color-success: oklch(51.4% 0.117 153.6); /* #1E7A46 */
+  --color-error: oklch(50.1% 0.178 28.7); /* #B3261E */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-aqua-50: oklch(97% 0.016 177.5); /* #EBF9F5 */
+  --color-aqua-100: oklch(94% 0.032 177.5); /* #D6F3EB */
+  --color-aqua-200: oklch(89% 0.059 177.5); /* #B2E8DA */
+  --color-aqua-300: oklch(83% 0.091 177.5); /* #83DBC7 */
+  --color-aqua-400: oklch(78% 0.117 177.5); /* #52D0B7 */
+  --color-aqua-500: oklch(73% 0.125 177.5); /* #2EC1A7 */
+  --color-aqua-600: oklch(62% 0.125 177.5); /* #009E85 */
+  --color-aqua-700: oklch(52.6% 0.125 177.5); /* #00816A */
+  --color-aqua-800: oklch(42% 0.125 177.5); /* #00614C */
+  --color-aqua-900: oklch(32% 0.125 177.5); /* #004532 */
+
+  --color-navy-50: oklch(96.5% 0.003 265.9); /* #F2F3F5 */
+  --color-navy-100: oklch(93% 0.006 265.9); /* #E6E8EC */
+  --color-navy-200: oklch(86% 0.012 265.9); /* #CDD1D9 text on navy, 11.66:1 */
+  --color-navy-300: oklch(76% 0.021 265.9); /* #ABB1BF meta on navy, 8.30:1 */
+  --color-navy-400: oklch(64% 0.031 265.9); /* #838CA0 */
+  --color-navy-500: oklch(52% 0.041 265.9); /* #5E6981 */
+  --color-navy-600: oklch(42% 0.050 265.9); /* #404D69 */
+  --color-navy-700: oklch(34% 0.057 265.9); /* #2A3756 */
+  --color-navy-800: oklch(27% 0.059 265.9); /* #192543 cards on navy */
+  --color-navy-900: oklch(20.9% 0.059 265.9); /* #0B1633 */
+
+  --color-brass-50: oklch(97% 0.021 80); /* #FDF4E6 */
+  --color-brass-100: oklch(94% 0.041 80); /* #FAE9CD */
+  --color-brass-200: oklch(89% 0.076 80); /* #F6D6A2 */
+  --color-brass-300: oklch(84% 0.111 80); /* #F0C374 */
+  --color-brass-400: oklch(80% 0.138 80); /* #ECB347 */
+  --color-brass-500: oklch(77% 0.139 80); /* #E2A93B */
+  --color-brass-600: oklch(66% 0.139 80); /* #BE8700 */
+  --color-brass-700: oklch(55% 0.139 80); /* #9B6500 */
+  --color-brass-800: oklch(44% 0.139 80); /* #794500 */
+  --color-brass-900: oklch(34% 0.139 80); /* #5B2900 */
+
+  /* Type: seven fluid steps between 375 and 1440px. Each ceiling under 2.5x its floor. */
+  --text-*: initial;
+  --text-label: clamp(0.8125rem, 0.7905rem + 0.0939vw, 0.875rem);
+  --text-label--line-height: 1.45;
+  --text-body: clamp(1rem, 0.978rem + 0.0939vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.037rem + 0.3756vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-h3: clamp(1.25rem, 1.118rem + 0.5634vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-h2: clamp(1.75rem, 1.3979rem + 1.5023vw, 2.75rem);
+  --text-h2--line-height: 1.08;
+  --text-h1: clamp(2.25rem, 1.4577rem + 3.3803vw, 4.5rem);
+  --text-h1--line-height: 1.02;
+  --text-display: clamp(2.5rem, 1.2676rem + 5.2582vw, 6rem);
+  --text-display--line-height: 1;
+
+  --radius-card: 14px;
+  --shadow-enamel: inset 0 1px 0 oklch(100% 0 0 / 0.6), 0 1px 2px oklch(20.9% 0.059 265.9 / 0.04),
+    0 22px 44px -18px oklch(20.9% 0.059 265.9 / 0.06);
+  --shadow-lift: inset 0 1px 0 oklch(100% 0 0 / 0.6), 0 2px 4px oklch(20.9% 0.059 265.9 / 0.05),
+    0 30px 60px -20px oklch(20.9% 0.059 265.9 / 0.12);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  @media (max-width: 767px) {
+    /* The sticky call bar must never cover the focused element. */
+    html {
+      scroll-padding-bottom: 88px;
+    }
+    body {
+      padding-bottom: 72px;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-aqua-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-aqua);
+  }
+  ::selection {
+    background: var(--color-aqua-200);
+    color: var(--color-ink);
+  }
+  [hidden] {
+    display: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 40px;
+    }
+  }
+  .section-y {
+    padding-block: 72px;
+  }
+  @media (min-width: 1024px) {
+    .section-y {
+      padding-block: 120px;
+    }
+  }
+
+  .measure {
+    max-width: 66ch;
+  }
+
+  /* Section label: sentence case beside a 24px brass hairline. */
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--text-label);
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--color-muted);
+    letter-spacing: 0.01em;
+  }
+  .label::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--color-brass);
+    flex: none;
+  }
+  .on-dark .label {
+    color: var(--color-navy-300);
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-enamel);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 160ms var(--ease-out-quart),
+      color 160ms var(--ease-out-quart),
+      border-color 160ms var(--ease-out-quart),
+      transform 160ms var(--ease-out-quart),
+      box-shadow 160ms var(--ease-out-quart);
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .btn-primary {
+    background: var(--color-aqua);
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.35), 0 8px 20px -10px oklch(52.6% 0.094 178.3 / 0.55);
+  }
+  .btn-primary:hover {
+    background: var(--color-aqua-400);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .on-dark .btn-ghost {
+    color: var(--color-paper);
+    border-color: var(--color-navy-300);
+  }
+  .on-dark .btn-ghost:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-paper);
+  }
+
+  .link {
+    color: var(--color-aqua-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--color-aqua-deep) 40%, transparent);
+    transition: text-decoration-color 160ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .on-dark .link {
+    color: var(--color-aqua);
+    text-decoration-color: color-mix(in oklch, var(--color-aqua) 40%, transparent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--text-label);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* Labelled placeholder for photos Charlie has not supplied yet. */
+  .placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-card);
+    border: 1px dashed var(--color-navy-400);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, oklch(87.5% 0.025 85.8 / 0.55) 14px 15px),
+      var(--color-surface);
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  /* Arched rowhouse window. Top corners form the arch. */
+  .arch {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-navy);
+    border: 10px solid var(--color-navy);
+    border-radius: 50% 50% 14px 14px / 34% 34% 14px 14px;
+    box-shadow: 0 40px 80px -40px oklch(20.9% 0.059 265.9 / 0.45);
+    isolation: isolate;
+  }
+  @media (min-width: 1024px) {
+    .arch {
+      border-radius: 50% 50% 16px 16px / 41% 41% 16px 16px;
+    }
+  }
+  .arch::after {
+    /* inner brass hairline, like a painted sash */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px oklch(77% 0.139 80 / 0.35);
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------- Motion moment 1: Sun, Drop, Snowflake draw themselves ---------- */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draw-on .draw {
+    stroke-dashoffset: 1;
+    animation: draw-stroke 400ms var(--ease-out-quart) forwards;
+    animation-delay: var(--d, 300ms);
+  }
+  .draw-on .draw-fade {
+    opacity: 0.35;
+    animation: draw-fade 400ms ease-out forwards;
+    animation-delay: var(--d, 300ms);
+  }
+}
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes draw-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Motion moment 2: System Finder ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .finder-card {
+    transition:
+      transform 260ms var(--ease-out-quart),
+      opacity 260ms var(--ease-out-quart),
+      border-color 160ms,
+      background-color 160ms;
+  }
+  .finder-result .draw {
+    stroke-dashoffset: 1;
+    animation: draw-stroke 800ms var(--ease-out-quart) 120ms forwards;
+  }
+  .finder-step {
+    animation: step-in 320ms var(--ease-out-quart) both;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- CSS polish tier: scroll-driven reveals, only where supported ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* View transitions between pages (React <ViewTransition>, crossfade). */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Native accordion */
+details.faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.faq::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 260ms var(--ease-out-quart),
+      content-visibility 260ms allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+  :root {
+    interpolate-size: allow-keywords;
+  }
 }

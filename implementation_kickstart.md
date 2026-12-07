@@ -68,7 +68,7 @@ Hero video re-encoded to MP4 (H.264) and WebM, no audio, under 2 MB each; plays 
 - [ ] One h1 per page with service and town; unique titles and descriptions; JSON-LD validates.
 
 ## Phases
-- [ ] Phase 1
+- [x] Phase 1
 - [ ] Review 1
 - [ ] Phase 2
 - [ ] Phase 3
