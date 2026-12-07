@@ -25,7 +25,7 @@ export function SteamHeat() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {steam.map(({ id, title, body, Art }) => (
-              <article key={id} id={id} className="card reveal grid gap-6 p-6 md:p-8">
+              <article key={id} id={id} className="card reveal grid content-start gap-6 p-6 md:p-8">
                 <div className="flex h-52 items-center justify-center rounded-xl bg-paper p-5 text-ink [--art-accent:var(--color-aqua-deep)] md:h-60">
                   <Art className="h-full w-auto max-w-full" />
                 </div>
@@ -50,7 +50,10 @@ export function SteamHeat() {
               Radiant in-floor heating, baseboard radiators and hot water coils, all fed by a boiler.
             </p>
             <p className="mt-8 border-t border-border pt-6">
-              <span className="block font-display text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-medium text-ink tabular">98%</span>
+              <span className="block font-display text-ink">
+                <span className="block text-h3 font-medium">Up to</span>
+                <span className="block text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-medium tabular">98%</span>
+              </span>
               <span className="mt-3 block text-muted">
                 Hot water systems with an &ldquo;efficiency rating of up to 98%&rdquo;.
               </span>
@@ -69,10 +72,6 @@ export function SteamHeat() {
                 </div>
               </div>
             ))}
-            <div id="coils" className="border-t border-border pt-8">
-              <h3 className="text-h3">Hot water coils</h3>
-              <p className="mt-2 text-ink">Part of the hot water systems we work on, with radiant floors and baseboard.</p>
-            </div>
           </div>
         </div>
       </section>

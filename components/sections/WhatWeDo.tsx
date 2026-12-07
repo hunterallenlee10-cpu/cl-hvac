@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
 /** "What we do": the service list from section 1, set as a ruled list beside its heading. */
-export function WhatWeDo({ items, title = "What we do.", aside }: { items: string[]; title?: string; aside?: ReactNode }) {
+export function WhatWeDo({ items, label, title = "What we do.", aside }: { items: string[]; label: string; title?: string; aside?: ReactNode }) {
   return (
     <section id="what-we-do" aria-labelledby="what-title" className="section-y">
       <div className="container-x grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="label">What we do</p>
+          <p className="label">{label}</p>
           <h2 id="what-title" className="mt-4 text-h2">
             {title}
           </h2>

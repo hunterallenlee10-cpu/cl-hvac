@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Service } from "@/lib/services";
-import { business } from "@/lib/business";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/JsonLd";
 import { ServiceHeader, type Crumb } from "@/components/sections/ServiceHeader";
 import { WhatWeDo } from "@/components/sections/WhatWeDo";
@@ -37,7 +36,7 @@ export function ServicePage({
       <ServiceJsonLd name={service.h1} serviceType={service.serviceType} path={service.path} description={service.description} />
       <BreadcrumbJsonLd items={crumbs} />
       <ServiceHeader crumbs={crumbs} h1={service.h1} lead={service.lead} prefill={prefill} visual={visual} tone={tone} />
-      <WhatWeDo items={service.whatWeDo} aside={whatAside ?? business.lines.fair} />
+      <WhatWeDo items={service.whatWeDo} label={service.name} aside={whatAside} />
       {children}
       <Faq items={service.faq} id="faq" title={`Questions about ${service.name.charAt(0).toLowerCase()}${service.name.slice(1)}`} />
       {service.review ? <ServiceReview id={service.review} /> : null}

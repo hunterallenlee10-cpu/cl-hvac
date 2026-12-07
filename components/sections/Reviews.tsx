@@ -47,7 +47,7 @@ export function Reviews() {
           What customers say.
         </h2>
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="reveal lg:col-span-7 lg:self-center">
+          <div className="reveal lg:col-span-7">
             <ReviewQuote id="paul" size="pull" />
           </div>
           <div className="grid gap-5 lg:col-span-5">

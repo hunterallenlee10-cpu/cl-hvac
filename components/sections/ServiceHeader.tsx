@@ -67,7 +67,7 @@ export function ServiceHeader({
 
           {/* Phones: call first, text beside it. The sticky bar waits until these scroll away. */}
           <div className="mt-8" data-hero-cta>
-            <div className="grid grid-cols-[1.4fr_1fr] gap-3 md:hidden">
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.4fr_1fr] md:hidden">
               <a href={business.phone.tel} className="btn btn-primary px-4">
                 <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
               </a>
@@ -88,9 +88,28 @@ export function ServiceHeader({
               </RequestButton>
             </div>
           </div>
-          <p className={`mt-5 text-label ${dark ? "text-navy-300" : "text-muted"}`}>
-            {business.hours.medium} Free estimates.
-          </p>
+          <ul className={`mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-label sm:gap-x-3 ${dark ? "text-navy-300" : "text-muted"}`}>
+            <li>
+              <a
+                href={business.links.google}
+                className={`font-medium underline decoration-1 underline-offset-4 ${
+                  dark ? "text-paper decoration-navy-400 hover:decoration-paper" : "text-ink decoration-border hover:decoration-ink"
+                }`}
+                target="_blank"
+                rel="noopener"
+              >
+                {business.rating.short}
+              </a>
+            </li>
+            <li aria-hidden className={`hidden sm:block ${dark ? "text-navy-600" : "text-border"}`}>
+              |
+            </li>
+            <li>{business.licences.hvac}</li>
+            <li aria-hidden className={`hidden sm:block ${dark ? "text-navy-600" : "text-border"}`}>
+              |
+            </li>
+            <li>{business.hours.short}. Free estimates.</li>
+          </ul>
         </div>
         {visual ? <div>{visual}</div> : null}
       </div>

@@ -16,7 +16,7 @@ export function Proof() {
   return (
     <section id="about" aria-labelledby="proof-title" className="section-y">
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+        <div className="order-last mx-auto w-full max-w-[260px] lg:order-none lg:col-span-5 lg:max-w-none">
           {/* TODO: owner photo */}
           <PlaceholderPhoto label="Photo: Charlie Hibbard on a job, from C.L. Hibbard" className="aspect-[4/5] w-full" />
         </div>

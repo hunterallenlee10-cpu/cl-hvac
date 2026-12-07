@@ -30,6 +30,7 @@ export function StickyBar() {
 
   return (
     <div
+      data-sticky-bar
       inert={!show}
       aria-hidden={!show}
       className={`fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-18px_oklch(20.9%_0.059_265.9/0.35)] backdrop-blur-md transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden ${

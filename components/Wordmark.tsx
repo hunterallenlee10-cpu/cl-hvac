@@ -20,7 +20,7 @@ export function Wordmark({ dark = false, size = "nav" }: { dark?: boolean; size?
         >
           {business.shortName}
         </span>
-        <span className={`mt-1 text-[0.75rem] font-medium tracking-[0.01em] whitespace-nowrap max-[400px]:text-[0.6875rem] ${dark ? "text-navy-300" : "text-muted"}`}>
+        <span className={`mt-1 text-[0.75rem] font-medium tracking-[0.01em] whitespace-nowrap max-[400px]:text-[0.6875rem] max-[359px]:hidden ${dark ? "text-navy-300" : "text-muted"}`}>
           {business.tagline}
         </span>
       </span>

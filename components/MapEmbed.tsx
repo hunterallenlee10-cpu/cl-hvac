@@ -21,14 +21,18 @@ export function MapEmbed() {
     );
   }
   return (
-    <button
-      type="button"
-      onClick={() => setShow(true)}
-      className="flex h-[200px] w-full flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-navy-400 bg-paper text-ink transition-colors hover:border-ink"
-    >
-      <MapPin size={24} strokeWidth={1.75} aria-hidden />
-      <span className="font-semibold">Show map</span>
-      <span className="text-label text-muted">Loads Google Maps</span>
-    </button>
+    <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+      <div className="flex items-start gap-3">
+        <MapPin size={20} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0 text-muted" />
+        <p className="text-ink">
+          {business.address.street}
+          <br />
+          <span className="text-muted">{business.address.line2}</span>
+        </p>
+      </div>
+      <button type="button" onClick={() => setShow(true)} className="btn btn-ghost min-h-12 px-5">
+        Show map
+      </button>
+    </div>
   );
 }

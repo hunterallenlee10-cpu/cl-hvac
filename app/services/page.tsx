@@ -1,5 +1,6 @@
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ServiceHeader } from "@/components/sections/ServiceHeader";
+import { HeatWaterCoolPanel } from "@/components/sections/HeaderVisuals";
 import { ServiceCards } from "@/components/sections/ServiceCards";
 import { FinderLink } from "@/components/sections/FinderLink";
 import { Faq } from "@/components/sections/Faq";
@@ -19,7 +20,7 @@ export default function ServicesPage() {
   return (
     <>
       <BreadcrumbJsonLd items={crumbs} />
-      <ServiceHeader crumbs={crumbs} h1={hub.h1} lead={hub.lead} />
+      <ServiceHeader crumbs={crumbs} h1={hub.h1} lead={hub.lead} visual={<HeatWaterCoolPanel />} />
       <ServiceCards />
       <FinderLink />
       <Faq items={homeFaq.slice(0, 3)} />

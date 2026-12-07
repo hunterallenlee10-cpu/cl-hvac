@@ -56,7 +56,7 @@ export function Hero() {
 
           {/* Phones: call first, text beside it */}
           <div className="mt-6 md:hidden" data-hero-cta>
-            <div className="grid grid-cols-[1.4fr_1fr] gap-3">
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.4fr_1fr]">
               <a href={business.phone.tel} className="btn btn-primary px-4">
                 <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
               </a>

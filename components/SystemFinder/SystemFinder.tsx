@@ -117,7 +117,7 @@ export function SystemFinder({ compact = false, headingLevel = 2 }: { compact?: 
               options={emitters.map((e) => ({ id: e.id, label: e.label, Art: systemArt[e.art] }))}
               value={emitter}
               onChoose={(id) => chooseEmitter(id as Emitter)}
-              columns={compact ? "sm:grid-cols-2" : "grid-cols-2 lg:grid-cols-4"}
+              columns={compact ? "grid-cols-2" : "grid-cols-2 lg:grid-cols-4"}
             />
           </div>
         )}

@@ -52,3 +52,14 @@ export function SunSnowPanel() {
     </div>
   );
 }
+
+/** Services hub: Heat, Water, Cool as the three line icons on navy. */
+export function HeatWaterCoolPanel() {
+  return (
+    <div className="grid grid-cols-3 items-center gap-4 rounded-[20px] bg-navy p-8 md:gap-8 md:p-12">
+      <SunIcon size={160} className="h-auto w-full max-w-[160px] justify-self-center text-brass" />
+      <DropIcon size={160} className="h-auto w-full max-w-[160px] justify-self-center text-aqua" />
+      <SnowflakeIcon size={160} className="h-auto w-full max-w-[160px] justify-self-center text-paper" />
+    </div>
+  );
+}

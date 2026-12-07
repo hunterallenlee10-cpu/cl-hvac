@@ -274,18 +274,25 @@
     color: var(--color-ink);
   }
 
-  /* Labelled placeholder for photos Charlie has not supplied yet. */
+  /* Labelled placeholder for photos Charlie has not supplied yet: an enamel card with a brass mat line. */
   .placeholder {
     position: relative;
     display: grid;
     place-items: center;
     border-radius: var(--radius-card);
-    border: 1px dashed var(--color-navy-400);
-    background:
-      repeating-linear-gradient(135deg, transparent 0 14px, oklch(87.5% 0.025 85.8 / 0.55) 14px 15px),
-      var(--color-surface);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-enamel);
     color: var(--color-muted);
     text-align: center;
+  }
+  .placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid color-mix(in oklch, var(--color-brass) 45%, transparent);
+    border-radius: 8px;
+    pointer-events: none;
   }
 
   /* Arched rowhouse window. Top corners form the arch. */
