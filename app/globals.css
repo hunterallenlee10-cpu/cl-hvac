@@ -95,7 +95,8 @@
     html {
       scroll-padding-bottom: 88px;
     }
-    body {
+    /* Room for the sticky bar, painted in the footer's navy. */
+    body > footer {
       padding-bottom: 72px;
     }
   }

@@ -42,7 +42,10 @@ for (const [w, h, tag] of [
         }
         window.scrollTo(0, 0);
       });
-      await page.waitForTimeout(300);
+      // Scroll-driven reveals sit at their start state outside the viewport; show everything for the full capture.
+      await page.addStyleTag({ content: ".reveal{animation:none!important;opacity:1!important;transform:none!important}" });
+      await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager")));
+      await page.waitForTimeout(800);
       await page.screenshot({ path: `screenshots/${name}-full.png`, fullPage: true });
     }
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);

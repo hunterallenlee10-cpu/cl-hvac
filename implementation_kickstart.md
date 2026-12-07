@@ -71,7 +71,7 @@ Hero video re-encoded to MP4 (H.264) and WebM, no audio, under 2 MB each; plays 
 - [x] Phase 1
 - [x] Review 1 (74/100; fixed: sticky bar waits for hero buttons, quieter rating link, 50 years emphasised, softer arch shadow, lifted video)
 - [x] Phase 2
-- [ ] Phase 3
+- [x] Phase 3 (fixed: footer navy under the sticky bar, pull quote centred beside the cards, divider between How it works and FAQ)
 - [ ] Phase 4
 - [ ] Phase 5
 - [ ] Phase 6
