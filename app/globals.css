@@ -341,12 +341,11 @@
 }
 
 /* ---------- Motion moment 1: Sun, Drop, Snowflake draw themselves ---------- */
-.draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
+/* Lines are solid by default. The dash trick runs only during the draw: with non-scaling strokes Chrome
+   measures pathLength dashes in screen pixels, so the dash is dropped once the line is drawn. */
 @media (prefers-reduced-motion: no-preference) {
   .draw-on .draw {
+    stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: draw-stroke 400ms var(--ease-out-quart) forwards;
     animation-delay: var(--d, 300ms);
@@ -358,7 +357,12 @@
   }
 }
 @keyframes draw-stroke {
-  to {
+  99% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: none;
     stroke-dashoffset: 0;
   }
 }
@@ -377,12 +381,17 @@
       border-color 160ms,
       background-color 160ms;
   }
-  .finder-result .draw {
-    stroke-dashoffset: 1;
-    animation: draw-stroke 800ms var(--ease-out-quart) 120ms forwards;
+  .finder-result-art {
+    animation: art-in 600ms var(--ease-out-quart) 120ms both;
   }
   .finder-step {
     animation: step-in 320ms var(--ease-out-quart) both;
+  }
+}
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
   }
 }
 @keyframes step-in {

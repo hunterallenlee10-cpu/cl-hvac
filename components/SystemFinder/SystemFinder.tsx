@@ -172,7 +172,7 @@ export function SystemFinder({ compact = false, headingLevel = 2 }: { compact?: 
             <div className="flex items-center justify-center rounded-xl bg-paper p-6 text-ink [--art-accent:var(--color-aqua-deep)]">
               {(() => {
                 const Art = systemArt[result.art];
-                return <Art key={result.id} className="h-auto w-full max-w-[360px]" />;
+                return <Art key={result.id} className="finder-result-art h-auto w-full max-w-[360px]" />;
               })()}
             </div>
             <div>

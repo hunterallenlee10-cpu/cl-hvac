@@ -174,3 +174,18 @@ export function resolve(e: Emitter, pipes?: Pipes, hiss?: Hiss): SystemId {
   if (pipes === "two") return hiss === "yes" ? "radiator-heat" : "two-pipe-radiators";
   return "radiator-heat";
 }
+
+/** Plain-words explainers for the boiler page. Same sources as the System Finder text above. */
+export const steamExplainers = {
+  onePipe:
+    "A boiler turns water into steam, which rises through a single pipe into each radiator while the air inside escapes through the small vent on its side. As the steam gives off its heat it turns back into water and drains down that same pipe to the boiler.",
+  twoPipe:
+    "Steam enters each radiator through one pipe, and the cooled water leaves through the other, past a small trap, back to the boiler.",
+};
+
+export const hotWaterExplainers = {
+  radiant:
+    "A boiler warms water that is pumped through loops of tubing in or under the floor. The warm floor gives off steady, even heat.",
+  baseboard:
+    "Boiler-heated water flows through a finned copper tube inside a low cover along the wall. Air warms as it passes over the fins and rises into the room.",
+};
