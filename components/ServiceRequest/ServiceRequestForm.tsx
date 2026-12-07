@@ -147,9 +147,15 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
       {/* Header */}
       <div className="flex items-start justify-between gap-4 border-b border-border px-5 pt-5 pb-4 sm:px-7">
         <div>
-          <p id={titleId} className="font-display text-h3 leading-tight font-semibold text-ink">
-            Request service
-          </p>
+          {variant === "inline" ? (
+            <h2 id={titleId} className="font-display text-h3 leading-tight font-semibold text-ink">
+              Request service
+            </h2>
+          ) : (
+            <p id={titleId} className="font-display text-h3 leading-tight font-semibold text-ink">
+              Request service
+            </p>
+          )}
           <p className="mt-1 text-label text-muted">
             Office hours {business.hours.short}. Free estimates.
           </p>

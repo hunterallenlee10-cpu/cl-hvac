@@ -73,7 +73,7 @@ Hero video re-encoded to MP4 (H.264) and WebM, no audio, under 2 MB each; plays 
 - [x] Phase 2
 - [x] Phase 3 (fixed: footer navy under the sticky bar, pull quote centred beside the cards, divider between How it works and FAQ)
 - [x] Phase 4 (fixed: large line art drew with gaps, so strokes are solid outside the draw and the finder result fades in; double period after the hours; brand dots wrapping on phones; og:image on inner pages)
-- [ ] Phase 5
+- [x] Phase 5 (fixed: inline request title is an h2 so headings step down, directions link no longer wraps, request flow test added and passing at 1440 and 375)
 - [ ] Phase 6
 - [ ] Phase 6b
 - [ ] Review 2
