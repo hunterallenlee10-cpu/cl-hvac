@@ -59,7 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <StickyBar />
           <BackToTop />
         </ServiceRequestProvider>
-        <Analytics />
+        {/* The analytics script only exists on Vercel; elsewhere it would 404 and log a console error. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

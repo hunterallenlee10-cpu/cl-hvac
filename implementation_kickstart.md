@@ -75,6 +75,6 @@ Hero video re-encoded to MP4 (H.264) and WebM, no audio, under 2 MB each; plays 
 - [x] Phase 4 (fixed: large line art drew with gaps, so strokes are solid outside the draw and the finder result fades in; double period after the hours; brand dots wrapping on phones; og:image on inner pages)
 - [x] Phase 5 (fixed: inline request title is an h2 so headings step down, directions link no longer wraps, request flow test added and passing at 1440 and 375)
 - [x] Phase 6 (fixed: live guard no longer trips on the .placeholder class or Tailwind placeholder: variant; llms.txt claimed "specialists", now his own "We are boiler experts"; double period in llms.txt hours. JSON-LD checked against the schema.org vocabulary because validator.schema.org needs reCAPTCHA)
-- [ ] Phase 6b
+- [x] Phase 6b (fixed: Vercel Analytics script 404 off Vercel cost Best Practices, now only rendered on Vercel; poster preload gets fetchpriority=high; on phones the hero video waited until after load and became a 4.4 s LCP, so it now starts after the first interaction. Scores in lighthouse/SCORES.md)
 - [ ] Review 2
 - [ ] Phase 7

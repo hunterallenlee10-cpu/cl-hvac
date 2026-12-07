@@ -19,7 +19,7 @@ const SIZES = "(min-width: 1024px) 540px, (min-width: 768px) 688px, 100vw";
 
 /**
  * The arched rowhouse window. The poster is the LCP image (preloaded).
- * The video mounts after the page has loaded, plays once and holds its last frame.
+ * The video mounts after the page has loaded (on phones, after the first interaction), plays once and holds its last frame.
  * Reduced motion: the poster only.
  */
 export function HeroWindow() {
@@ -28,9 +28,45 @@ export function HeroWindow() {
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
+  // Desktop: mount the video once the page has loaded.
+  // Phones: wait for the visitor's first touch, scroll or key, then play once the window is half in view. On a phone
+  // connection the first video frame would otherwise land seconds later and count as the page's largest paint,
+  // and a visitor who never interacts saves the download.
   useEffect(() => {
     const go = () => setReady(true);
+    if (window.matchMedia(PHONE).matches) {
+      const box = boxRef.current;
+      let visible = false;
+      let interacted = false;
+      const events = ["pointerdown", "touchstart", "scroll", "keydown"] as const;
+      const io = new IntersectionObserver(
+        ([e]) => {
+          visible = e.intersectionRatio >= 0.5;
+          check();
+        },
+        { threshold: [0, 0.5, 1] },
+      );
+      const stop = () => {
+        io.disconnect();
+        events.forEach((ev) => window.removeEventListener(ev, onFirst));
+      };
+      function check() {
+        if (interacted && visible) {
+          stop();
+          go();
+        }
+      }
+      function onFirst() {
+        interacted = true;
+        events.forEach((ev) => window.removeEventListener(ev, onFirst));
+        check();
+      }
+      if (box) io.observe(box);
+      events.forEach((ev) => window.addEventListener(ev, onFirst, { passive: true }));
+      return stop;
+    }
     if (document.readyState === "complete") {
       const t = window.setTimeout(go, 150);
       return () => window.clearTimeout(t);
@@ -49,7 +85,7 @@ export function HeroWindow() {
   const posterSrc = getImageProps({ src: poster, alt: "", width: 1280, height: 720, sizes: SIZES }).props.src;
 
   return (
-    <div className="arch mx-auto aspect-[16/10] w-full max-w-[688px] lg:mr-0 lg:aspect-[560/680] lg:max-w-[560px]">
+    <div ref={boxRef} className="arch mx-auto aspect-[16/10] w-full max-w-[688px] lg:mr-0 lg:aspect-[560/680] lg:max-w-[560px]">
       {/* AI-generated visual (Higgsfield), approved by Hunter. Swap for real footage when the owner supplies it. */}
       <Image
         src={poster}
@@ -58,6 +94,7 @@ export function HeroWindow() {
         height={720}
         sizes={SIZES}
         preload
+        fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover object-[60%_55%] brightness-[1.1] saturate-[1.05]"
       />
       {ready && !reduce ? (
