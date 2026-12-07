@@ -1,6 +1,6 @@
 import { SunIcon } from "@/components/icons/brand";
 
-/** A clean, labelled stand-in for a real photo Charlie has not supplied yet. Never a generated person or truck.
+/** A clean, labelled stand-in for a real photo the business has not supplied yet. Never a generated person or truck.
  *  Every use carries its own TODO marker, which the live build guard catches. */
 export function PlaceholderPhoto({ label, className = "" }: { label: string; className?: string }) {
   return (

@@ -85,7 +85,7 @@ export function HeroWindow() {
   const posterSrc = getImageProps({ src: poster, alt: "", width: 1280, height: 720, sizes: SIZES }).props.src;
 
   return (
-    <div ref={boxRef} className="arch mx-auto aspect-[16/10] w-full max-w-[688px] lg:mr-0 lg:aspect-[560/680] lg:max-w-[560px]">
+    <div ref={boxRef} className="arch mx-auto aspect-[16/9] w-full max-w-[688px] md:aspect-[16/10] lg:mr-0 lg:aspect-[560/680] lg:max-w-[560px]">
       {/* AI-generated visual (Higgsfield), approved by Hunter. Swap for real footage when the owner supplies it. */}
       <Image
         src={poster}

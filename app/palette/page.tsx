@@ -71,8 +71,7 @@ export default function PalettePage() {
           <p className="label">Section label beside a brass hairline</p>
           <h2 className="text-h2">The same standard on every job.</h2>
           <p className="measure">
-            Owner Charlie Hibbard has more than 50 years of experience and personally trains every staff member. Our
-            customer base is full of repeat clients and referrals. <Link href="/contact" className="link">Contact the office</Link>.
+            Quality products and services at fair prices. Our customer base is full of repeat clients and referrals. <Link href="/contact" className="link">Contact the office</Link>.
           </p>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="btn btn-primary">Request service</button>

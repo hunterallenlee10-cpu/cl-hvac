@@ -22,7 +22,8 @@ Next 16 notes: route `params` / `searchParams` are Promises (await them); `middl
 ## Rules that never bend
 - Facts come only from `lib/business.ts` (section 1 of BUILD-SPEC.md). Invent nothing. Anything assumed gets a `// DRAFT` comment or a visible placeholder label.
 - Name: "C.L. Hibbard" in body copy (never "CL Hibbard"). NAP exactly: C.L. Hibbard Plumbing, Heating, & Air Conditioning, Inc. / 3913 Longfellow St, Hyattsville, MD 20781 / (301) 864-4646.
-- Never claim: 24/7, emergency, same-day, BBB, awards, "best", "#1", prices, response times, other review counts, star ratings in markup, staff names other than Charlie.
+- Never claim: 24/7, emergency, same-day, BBB, awards, "best", "#1", prices, response times, other review counts, star ratings in markup, any staff names.
+- Charlie Hibbard, the founder, has died (client feedback, December 2026). The site does not name him or use the old lines about his 50 years and training staff. BUILD-SPEC.md still has them; this rule wins.
 - No stock or AI images except the four approved `gen-` files, each marked `// AI-generated visual (Higgsfield), approved by Hunter. Swap for real footage when the owner supplies it.` Never in proof, reviews or about content. Never render any asset wider than its native size.
 - Palette: only the section 3 tokens and the measured contrast pairs. Fonts: Newsreader (display) and Public Sans (body) only.
 - Motion in two places only (hero Sun, Drop, Snowflake and the System Finder) plus the CSS polish tier. Everything respects `prefers-reduced-motion`.

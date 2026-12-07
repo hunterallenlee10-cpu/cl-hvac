@@ -200,5 +200,5 @@ export const hub = {
   description:
     "Boilers and steam heat, tankless water heaters, plumbing, and heating and AC from C.L. Hibbard in Hyattsville, PG and Montgomery County and DC. Call (301) 864-4646.",
   h1: "Plumbing, boilers and HVAC in Hyattsville, MD",
-  lead: "One office in Hyattsville for heat, hot water, plumbing and cooling. Owner Charlie Hibbard has more than 50 years of experience and personally trains every staff member.",
+  lead: "One office in Hyattsville for heat, hot water, plumbing and cooling. Our customer base is full of repeat clients and referrals.",
 };

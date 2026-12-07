@@ -5,7 +5,6 @@ export const business = {
   legalName: "C.L. Hibbard Plumbing, Heating, & Air Conditioning, Inc.",
   shortName: "C.L. Hibbard",
   tagline: "Plumbing, Heating & Air Conditioning",
-  owner: "Charlie Hibbard",
 
   phone: {
     display: "(301) 864-4646",
@@ -16,7 +15,6 @@ export const business = {
   },
 
   email: "info@clhibbard.com",
-  // DRAFT: charlie@clhibbard.com appears only on a directory listing. Left off until Charlie confirms.
 
   address: {
     street: "3913 Longfellow St",
@@ -64,10 +62,9 @@ export const business = {
     short: "4.2 on Google, 10 reviews",
   },
 
-  experience:
-    "Owner Charlie Hibbard has more than 50 years of experience and personally trains every staff member.",
-  ownerYears: "more than 50 years",
-  // DRAFT: confirm year (a directory lists 1992; his site says the company opened "more than 30 years ago")
+  // Charlie Hibbard, the founder, has died. The site does not name him or use the old lines about his
+  // experience and training. Add a line about him only if the family asks for one, in their words.
+  // DRAFT: confirm year (a directory lists 1992; the old site says the company opened "more than 30 years ago")
   since: "In business since 1992",
 
   licences: {
