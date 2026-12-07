@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { HeatWaterCool } from "@/components/sections/HeatWaterCool";
 import { FinderBand } from "@/components/sections/FinderBand";
@@ -9,19 +8,14 @@ import { Faq } from "@/components/sections/Faq";
 import { FinalCall } from "@/components/sections/FinalCall";
 import { BusinessJsonLd } from "@/components/JsonLd";
 import { homeFaq } from "@/lib/faq";
+import { pageMetadata } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: { absolute: "Plumber & Boiler Repair in Hyattsville, MD | C.L. Hibbard" },
+export const metadata = pageMetadata({
+  title: "Plumber & Boiler Repair in Hyattsville, MD | C.L. Hibbard",
   description:
     "C.L. Hibbard fixes boilers, steam heat, tankless water heaters, plumbing and AC in Hyattsville, PG and Montgomery County and DC. Call (301) 864-4646.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    url: "/",
-    title: "Plumber & Boiler Repair in Hyattsville, MD | C.L. Hibbard",
-    description:
-      "Boilers, steam heat, tankless water heaters, plumbing and AC in Hyattsville and across PG, Montgomery and DC. Call (301) 864-4646.",
-  },
-};
+  path: "/",
+});
 
 export default function Home() {
   return (

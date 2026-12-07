@@ -15,6 +15,8 @@ Next 16 notes: route `params` / `searchParams` are Promises (await them); `middl
 - `npm run check`: production build + crawl of every page (one h1, links, copy rules, NAP, images, live-mode markers) + lint + types
 - `npm run shots`: Playwright screenshots at 1440 and 375 into `screenshots/`
 - `npm run lh`: Lighthouse on a running production server
+- `npm run test:finder` / `npm run test:request`: Playwright runs of every System Finder path and the Service Request flow (server on :3000)
+- `npm run jsonld`: structured data checked against the schema.org vocabulary (the online validator is behind reCAPTCHA)
 - Live mode locally: `NEXT_PUBLIC_SITE_MODE=live NEXT_PUBLIC_SITE_URL=http://localhost:3000 ALLOW_DRAFTS=1 npm run build` (ALLOW_DRAFTS only for local testing; the real live build fails while DRAFT items remain)
 
 ## Rules that never bend

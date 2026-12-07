@@ -74,7 +74,7 @@ Hero video re-encoded to MP4 (H.264) and WebM, no audio, under 2 MB each; plays 
 - [x] Phase 3 (fixed: footer navy under the sticky bar, pull quote centred beside the cards, divider between How it works and FAQ)
 - [x] Phase 4 (fixed: large line art drew with gaps, so strokes are solid outside the draw and the finder result fades in; double period after the hours; brand dots wrapping on phones; og:image on inner pages)
 - [x] Phase 5 (fixed: inline request title is an h2 so headings step down, directions link no longer wraps, request flow test added and passing at 1440 and 375)
-- [ ] Phase 6
+- [x] Phase 6 (fixed: live guard no longer trips on the .placeholder class or Tailwind placeholder: variant; llms.txt claimed "specialists", now his own "We are boiler experts"; double period in llms.txt hours. JSON-LD checked against the schema.org vocabulary because validator.schema.org needs reCAPTCHA)
 - [ ] Phase 6b
 - [ ] Review 2
 - [ ] Phase 7

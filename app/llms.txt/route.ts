@@ -7,14 +7,14 @@ export function GET() {
   const b = business;
   const body = `# ${b.legalName}
 
-> Plumber, boiler and HVAC contractor at ${b.address.full}. Owner ${b.owner}. Boiler and steam heat specialists. Call ${b.phone.display}.
+> Plumber, boiler and HVAC contractor at ${b.address.full}. Owner ${b.owner}. "We are boiler experts." Call ${b.phone.display}.
 
 ## Facts
 
 - Phone: ${b.phone.display}
 - Email: ${b.email}
 - Address: ${b.address.full}
-- Hours: ${b.hours.long}. ${b.hours.closed}.
+- Hours: ${b.hours.long} ${b.hours.closed}.
 - ${b.experience}
 - Licenses: ${b.licences.hvac}; plumbing ${b.licences.plumbing}
 - Free estimates. ${b.financing} Payment: ${b.paymentsText}.

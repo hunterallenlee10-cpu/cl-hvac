@@ -11,7 +11,10 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build && node scripts/check.mjs",
     "shots": "node scripts/shots.mjs",
-    "lh": "node scripts/lighthouse.mjs"
+    "lh": "node scripts/lighthouse.mjs",
+    "test:finder": "node scripts/finder-test.mjs",
+    "test:request": "node scripts/request-test.mjs",
+    "jsonld": "node scripts/validate-jsonld.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
