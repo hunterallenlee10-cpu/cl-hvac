@@ -1,7 +1,7 @@
 import { business } from "@/lib/business";
 
 const steps = [
-  { n: "1", title: "Call or text the office.", body: `${business.phone.display}, ${business.hours.short}.` },
+  { n: "1", title: "Call the office.", body: `${business.phone.display}, ${business.hours.short}.` },
   { n: "2", title: "We come out and look.", body: "Steam, hot water, forced air, tankless or plumbing. We see it for ourselves." },
   { n: "3", title: "You get a free estimate before any work.", body: "You know what we will do before we do it." },
 ];

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MessageSquareText, Phone } from "lucide-react";
-import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { ArrowRight, Phone } from "lucide-react";
+import { business } from "@/lib/business";
 import { reviews } from "@/lib/reviews";
 import { DropIcon, SnowflakeIcon, SunIcon } from "@/components/icons/brand";
 import { RequestButton } from "@/components/ServiceRequest/RequestButton";
@@ -55,16 +55,11 @@ export function Hero() {
 
           <HeroIcons className="order-last mt-5 md:order-none md:mt-8" />
 
-          {/* Phones: call first, text beside it */}
+          {/* Phones: one call button, the request link under it */}
           <div className="mt-5 md:hidden" data-hero-cta>
-            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.4fr_1fr]">
-              <a href={business.phone.tel} className="btn btn-primary px-4">
-                <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
-              </a>
-              <a href={smsHref(SMS_GREETING)} className="btn btn-ghost px-4">
-                <MessageSquareText size={18} strokeWidth={1.75} aria-hidden /> Text us
-              </a>
-            </div>
+            <a href={business.phone.tel} className="btn btn-primary w-full px-4">
+              <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
+            </a>
             <RequestButton className="link mt-3 inline-flex min-h-11 items-center gap-1.5">
               Or request service online <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
             </RequestButton>

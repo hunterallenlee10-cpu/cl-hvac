@@ -75,7 +75,7 @@ export default function PalettePage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="btn btn-primary">Request service</button>
-            <button type="button" className="btn btn-ghost">Text us</button>
+            <button type="button" className="btn btn-ghost">Get directions</button>
           </div>
           <div className="card p-6">
             <p className="font-display text-h3 font-semibold">An enamel card</p>

@@ -139,11 +139,14 @@ function checkPage(p, { html, headers, status }) {
   for (const m of text.matchAll(/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b/g)) {
     if (m[0] !== PHONE) fail(p, `phone "${m[0]}" differs from ${PHONE}`);
   }
-  for (const a of root.querySelectorAll("a[href^=tel], a[href^=sms]")) {
+  for (const a of root.querySelectorAll("a[href^=tel]")) {
     const href = a.getAttribute("href");
-    const num = href.replace(/^(tel|sms):/, "").split(/[?&]/)[0];
+    const num = href.replace(/^tel:/, "").split(/[?&]/)[0];
     if (num !== E164) fail(p, `${href} differs from ${E164}`);
   }
+  // The office line takes calls only: no text links, no "text us" wording.
+  if (root.querySelectorAll("a[href^=sms]").length) fail(p, "sms link found: the office has no text number");
+  if (/\btext (us|the office|my request)\b|\bor text\b|\btakes texts\b/i.test(text)) fail(p, "text-message wording found: the office has no text number");
   for (const m of text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)) {
     if (m[0].replace(/\.$/, "") !== EMAIL) fail(p, `email "${m[0]}" differs from ${EMAIL}`);
   }

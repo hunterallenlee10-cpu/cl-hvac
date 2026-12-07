@@ -1,8 +1,8 @@
-import { Mail, MessageSquareText, Phone } from "lucide-react";
-import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { Mail, Phone } from "lucide-react";
+import { business } from "@/lib/business";
 import { Breadcrumb, type Crumb } from "./ServiceHeader";
 
-/** /contact header: the h1 and three ways to reach the office. */
+/** /contact header: the h1 and the two direct ways to reach the office. The office line takes calls only. */
 export function ContactHeader({ crumbs }: { crumbs: Crumb[] }) {
   const tiles = [
     {
@@ -13,15 +13,6 @@ export function ContactHeader({ crumbs }: { crumbs: Crumb[] }) {
       value: business.phone.display,
       note: business.hours.medium,
       primary: true,
-    },
-    {
-      id: "text",
-      href: smsHref(SMS_GREETING),
-      Icon: MessageSquareText,
-      title: "Text",
-      value: business.phone.display,
-      // DRAFT: confirm the office line takes texts
-      note: "The same number takes texts.",
     },
     {
       id: "email",
@@ -40,11 +31,11 @@ export function ContactHeader({ crumbs }: { crumbs: Crumb[] }) {
           Contact C.L. Hibbard in Hyattsville, MD
         </h1>
         <p className="measure mt-5 text-lead text-ink md:mt-6">
-          Call, text or email the office, or send a service request below. Estimates are free.
+          Call or email the office, or send a service request below. Estimates are free.
         </p>
-        <ul className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-3 md:gap-4" data-hero-cta>
+        <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 md:mt-10 md:gap-4" data-hero-cta>
           {tiles.map(({ id, href, Icon, title, value, note, primary }) => (
-            <li key={id} className={id === "email" ? "col-span-2 md:col-span-1" : ""}>
+            <li key={id}>
               <a
                 href={href}
                 className={`group flex h-full items-start gap-4 rounded-[14px] border p-4 no-underline md:p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 md:p-6 ${

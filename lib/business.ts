@@ -10,8 +10,7 @@ export const business = {
     display: "(301) 864-4646",
     e164: "+13018644646",
     tel: "tel:+13018644646",
-    // DRAFT: confirm the office line takes texts
-    sms: "sms:+13018644646",
+    // The office line takes calls only. There is no text number: no sms links or "text us" anywhere.
   },
 
   email: "info@clhibbard.com",
@@ -123,12 +122,6 @@ export const business = {
   credit: "Built and operated by Lee Enterprises Unlimited.",
   copyright: "© 2026 C.L. Hibbard Plumbing, Heating, & Air Conditioning, Inc.",
 } as const;
-
-export const SMS_GREETING = "Hi C.L. Hibbard, I need help with ";
-
-export function smsHref(body: string): string {
-  return `${business.phone.sms}?&body=${encodeURIComponent(body)}`;
-}
 
 export function mailtoHref(subject: string, body: string): string {
   return `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

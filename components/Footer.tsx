@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/public/images/raw/00-logo-logo-oval-sun-drop-snowflake.png";
-import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { business } from "@/lib/business";
 
 const serviceLinks = [
   { href: "/boilers-steam-heat", label: "Boiler and steam heat repair" },
@@ -29,9 +29,6 @@ export function Footer() {
               {business.phone.display}
             </a>
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-              <a href={smsHref(SMS_GREETING)} className="link">
-                Text us
-              </a>
               <a href={`mailto:${business.email}`} className="link">
                 {business.email}
               </a>

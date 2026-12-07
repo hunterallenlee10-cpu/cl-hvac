@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, MessageSquareText, Phone, X } from "lucide-react";
-import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { Menu, Phone, X } from "lucide-react";
+import { business } from "@/lib/business";
 import { navLinks } from "@/lib/nav";
 import { useServiceRequest } from "./ServiceRequest/Provider";
 
@@ -86,9 +86,6 @@ export function MobileMenu() {
             <div className="grid gap-3 py-8">
               <a href={business.phone.tel} className="btn btn-primary w-full">
                 <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
-              </a>
-              <a href={smsHref(SMS_GREETING)} className="btn btn-ghost w-full">
-                <MessageSquareText size={18} strokeWidth={1.75} aria-hidden /> Text us
               </a>
               <button
                 type="button"

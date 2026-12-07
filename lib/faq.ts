@@ -17,7 +17,7 @@ export const homeFaq: QA[] = [
   {
     id: "estimates",
     q: "Are estimates free?",
-    a: "Yes. Call or text the office and we will set up a free estimate.",
+    a: "Yes. Call the office and we will set up a free estimate.",
   },
   {
     id: "financing",

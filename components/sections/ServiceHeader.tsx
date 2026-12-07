@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, ChevronRight, MessageSquareText, Phone } from "lucide-react";
-import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { ArrowRight, ChevronRight, Phone } from "lucide-react";
+import { business } from "@/lib/business";
 import { RequestButton } from "@/components/ServiceRequest/RequestButton";
 import type { Prefill } from "@/components/ServiceRequest/options";
 
@@ -65,16 +65,11 @@ export function ServiceHeader({
           </h1>
           <p className={`measure mt-5 text-lead md:mt-6 ${dark ? "text-navy-200" : "text-ink"}`}>{lead}</p>
 
-          {/* Phones: call first, text beside it. The sticky bar waits until these scroll away. */}
+          {/* Phones: one call button, the request link under it. The sticky bar waits until these scroll away. */}
           <div className="mt-8" data-hero-cta>
-            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.4fr_1fr] md:hidden">
-              <a href={business.phone.tel} className="btn btn-primary px-4">
-                <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
-              </a>
-              <a href={smsHref(SMS_GREETING)} className="btn btn-ghost px-4">
-                <MessageSquareText size={18} strokeWidth={1.75} aria-hidden /> Text us
-              </a>
-            </div>
+            <a href={business.phone.tel} className="btn btn-primary w-full px-4 md:hidden">
+              <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
+            </a>
             <RequestButton prefill={prefill} className="link mt-3 inline-flex min-h-11 items-center gap-1.5 md:hidden">
               Or request service online <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
             </RequestButton>
