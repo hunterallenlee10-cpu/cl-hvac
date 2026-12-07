@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
+import { HeatWaterCool } from "@/components/sections/HeatWaterCool";
+import { FinderBand } from "@/components/sections/FinderBand";
 
 export const metadata: Metadata = {
   title: { absolute: "Plumber & Boiler Repair in Hyattsville, MD | C.L. Hibbard" },
@@ -12,6 +14,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <HeatWaterCool />
+      <FinderBand />
     </>
   );
 }

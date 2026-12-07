@@ -294,7 +294,7 @@
     background: var(--color-navy);
     border: 10px solid var(--color-navy);
     border-radius: 50% 50% 14px 14px / 34% 34% 14px 14px;
-    box-shadow: 0 40px 80px -40px oklch(20.9% 0.059 265.9 / 0.45);
+    box-shadow: 0 28px 56px -36px oklch(20.9% 0.059 265.9 / 0.3);
     isolation: isolate;
   }
   @media (min-width: 1024px) {
@@ -311,6 +311,22 @@
     box-shadow: inset 0 0 0 1px oklch(77% 0.139 80 / 0.35);
     pointer-events: none;
     z-index: 2;
+  }
+
+  /* Light surfaces nested inside dark bands get the light-surface colours back. */
+  .on-dark .on-light .label {
+    color: var(--color-muted);
+  }
+  .on-dark .on-light .link {
+    color: var(--color-aqua-deep);
+    text-decoration-color: color-mix(in oklch, var(--color-aqua-deep) 40%, transparent);
+  }
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-aqua-deep);
+  }
+  .on-dark .on-light .btn-ghost {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
   }
 }
 

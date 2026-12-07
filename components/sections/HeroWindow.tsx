@@ -58,12 +58,12 @@ export function HeroWindow() {
         height={720}
         sizes={SIZES}
         preload
-        className="absolute inset-0 h-full w-full object-cover object-[60%_55%]"
+        className="absolute inset-0 h-full w-full object-cover object-[60%_55%] brightness-[1.1] saturate-[1.05]"
       />
       {ready && !reduce ? (
         <video
           ref={videoRef}
-          className={`absolute inset-0 h-full w-full object-cover object-[60%_55%] transition-opacity duration-700 ease-out ${
+          className={`absolute inset-0 h-full w-full object-cover object-[60%_55%] brightness-[1.1] saturate-[1.05] transition-opacity duration-700 ease-out ${
             playing ? "opacity-100" : "opacity-0"
           }`}
           width={1280}
