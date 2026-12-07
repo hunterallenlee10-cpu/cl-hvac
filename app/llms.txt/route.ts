@@ -31,7 +31,7 @@ export function GET() {
 - [Tankless water heater service](${absoluteUrl("/tankless-water-heaters")}): Takagi, Rinnai and A.O. Smith
 - [Plumbing repair](${absoluteUrl("/plumbing")}): piping, faucets, drains, kitchens and baths
 - [Heating and AC repair](${absoluteUrl("/heating-cooling")}): all brands
-- [Contact](${absoluteUrl("/contact")}): call, text, email or request service
+- [Contact](${absoluteUrl("/contact")}): call, email or request service
 `;
   return new Response(body, { headers: { "content-type": "text/markdown; charset=utf-8" } });
 }

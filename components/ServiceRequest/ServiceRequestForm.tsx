@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, ArrowRight, Check, Copy, Mail, MessageSquareText, Phone, X } from "lucide-react";
-import { business, mailtoHref, smsHref } from "@/lib/business";
+import { ArrowLeft, ArrowRight, Check, Copy, Mail, Phone, X } from "lucide-react";
+import { business, mailtoHref } from "@/lib/business";
 import {
   bestTimes,
   buildMessage,
@@ -25,7 +25,7 @@ type Props = {
 };
 
 type Step = 1 | 2 | 3 | 4;
-type Sent = null | "sms" | "email" | "copy";
+type Sent = null | "email" | "copy";
 
 const PHONE_QUERY = "(max-width: 767px), (hover: none) and (pointer: coarse)";
 function subscribe(cb: () => void) {
@@ -192,10 +192,9 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
               <Check size={26} strokeWidth={1.75} aria-hidden />
             </div>
             <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-h3 outline-none">
-              {sent === "sms" ? "Sent from your phone." : sent === "email" ? "Your email is ready to send." : "Copied."}
+              {sent === "email" ? "Your email is ready to send." : "Copied."}
             </h3>
             <p className="mt-3 text-body text-ink">
-              {sent === "sms" && <>{business.replyNote}</>}
               {sent === "email" && (
                 <>
                   Send it from your email app to {business.email}. {business.replyNote}
@@ -203,7 +202,7 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
               )}
               {sent === "copy" && (
                 <>
-                  Paste it into a text to {business.phone.display} or an email to {business.email}. {business.replyNote}
+                  Paste it into an email to {business.email}. {business.replyNote}
                 </>
               )}
             </p>
@@ -211,11 +210,9 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
               <a href={business.phone.tel} className="btn btn-primary">
                 <Phone size={18} strokeWidth={1.75} aria-hidden /> Call {business.phone.display}
               </a>
-              {sent !== "sms" ? (
-                <button type="button" className="btn btn-ghost" onClick={() => setSent(null)}>
-                  Back to my request
-                </button>
-              ) : null}
+              <button type="button" className="btn btn-ghost" onClick={() => setSent(null)}>
+                Back to my request
+              </button>
             </div>
           </div>
         ) : (
@@ -387,7 +384,7 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
                     className={inputCls("notes")}
                   />
                   <p className="mt-2 text-label text-muted">
-                    Please do not send private or payment details in a text or email.
+                    Please do not send private or payment details in an email.
                   </p>
                 </div>
               </div>
@@ -402,29 +399,19 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
                   <p className="text-body leading-relaxed text-ink">{message}</p>
                 </div>
                 <div className="mt-5 flex flex-col gap-3">
-                  {isPhone ? (
+                  {/* The office line takes calls only, so a request goes by email. Phones lead with email, desktops with copy. */}
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <a
-                      href={smsHref(message)}
-                      onClick={() => setSent("sms")}
-                      className="btn btn-primary w-full whitespace-normal text-center"
+                      href={mailtoHref("Service request", message)}
+                      onClick={() => setSent("email")}
+                      className={`btn w-full ${isPhone ? "btn-primary" : "btn-ghost sm:order-last"}`}
                     >
-                      <MessageSquareText size={18} strokeWidth={1.75} aria-hidden />
-                      Text my request to C.L. Hibbard
+                      <Mail size={18} strokeWidth={1.75} aria-hidden /> Email my request
                     </a>
-                  ) : (
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <button type="button" onClick={copy} className="btn btn-primary w-full">
-                        <Copy size={18} strokeWidth={1.75} aria-hidden /> Copy my request
-                      </button>
-                      <a
-                        href={mailtoHref("Service request", message)}
-                        onClick={() => setSent("email")}
-                        className="btn btn-ghost w-full"
-                      >
-                        <Mail size={18} strokeWidth={1.75} aria-hidden /> Email my request
-                      </a>
-                    </div>
-                  )}
+                    <button type="button" onClick={copy} className={`btn w-full ${isPhone ? "btn-ghost" : "btn-primary"}`}>
+                      <Copy size={18} strokeWidth={1.75} aria-hidden /> Copy my request
+                    </button>
+                  </div>
                   <a href={business.phone.tel} className="btn btn-ghost w-full">
                     <Phone size={18} strokeWidth={1.75} aria-hidden /> Call instead
                   </a>
@@ -450,14 +437,9 @@ export function ServiceRequestForm({ prefill, variant, onClose, titleId }: Props
           </div>
         ) : null}
         <p className="text-label text-muted">
-          Rather talk? Call or text{" "}
+          Rather talk? Call{" "}
           <a href={business.phone.tel} className="link">
             {business.phone.display}
-          </a>
-          {" "}
-          <span aria-hidden>·</span>{" "}
-          <a href={smsHref("Hi C.L. Hibbard, I need help with ")} className="link">
-            Text us
           </a>
         </p>
       </div>

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({
   title: "Contact C.L. Hibbard | Plumber in Hyattsville, MD",
   description:
-    "Call or text C.L. Hibbard at (301) 864-4646, email the office or send a service request. 3913 Longfellow St, Hyattsville, MD 20781. Mon to Fri, 8 to 5.",
+    "Call C.L. Hibbard at (301) 864-4646, email the office or send a service request. 3913 Longfellow St, Hyattsville, MD 20781. Mon to Fri, 8 to 5.",
   path: "/contact",
 });
 

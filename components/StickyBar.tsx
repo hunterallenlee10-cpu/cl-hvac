@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { MessageSquareText, Phone } from "lucide-react";
-import { business, smsHref, SMS_GREETING } from "@/lib/business";
+import { Phone } from "lucide-react";
+import { business } from "@/lib/business";
 import { RequestButton } from "./ServiceRequest/RequestButton";
 
 /**
- * Phones only: [Call] [Text] [Request]. Waits until the page's own call buttons ([data-hero-cta])
- * have scrolled away, so the same three actions never show twice. html has matching
+ * Phones only: [Call] [Request service]. Waits until the page's own call buttons ([data-hero-cta])
+ * have scrolled away, so the same actions never show twice. html has matching
  * scroll-padding-bottom so the bar never covers the focused element.
  */
 export function StickyBar() {
@@ -37,14 +37,11 @@ export function StickyBar() {
         show ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <div className="grid grid-cols-[1.35fr_1fr_1fr] gap-2">
+      <div className="grid grid-cols-2 gap-2">
         <a href={business.phone.tel} className="btn btn-primary min-h-12 px-3 text-[0.9375rem]" aria-label={`Call ${business.phone.display}`}>
           <Phone size={18} strokeWidth={1.75} aria-hidden /> Call
         </a>
-        <a href={smsHref(SMS_GREETING)} className="btn btn-ghost min-h-12 px-3 text-[0.9375rem]">
-          <MessageSquareText size={18} strokeWidth={1.75} aria-hidden /> Text
-        </a>
-        <RequestButton className="btn btn-ghost min-h-12 px-3 text-[0.9375rem]">Request</RequestButton>
+        <RequestButton className="btn btn-ghost min-h-12 px-3 text-[0.9375rem]">Request service</RequestButton>
       </div>
     </div>
   );

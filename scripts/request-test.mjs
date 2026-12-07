@@ -39,13 +39,16 @@ for (const [w, h] of [
   ok(/Service request: Boiler, Noisy or knocking, Riverdale\./.test(body.replace(/\s+/g, " ")), `${w}: message built from the answers`);
   await form.screenshot({ path: `screenshots/request-last-step-${w}.png` });
   if (phone) {
-    const sms = form.getByRole("link", { name: "Text my request to C.L. Hibbard" });
-    const href = await sms.getAttribute("href");
-    ok(href?.startsWith("sms:+13018644646?&body=Service%20request"), `${w}: sms link ${href?.slice(0, 48)}`);
-    ok(!(await form.getByText("Sent from your phone.").isVisible()), `${w}: no success before the tap`);
-    await page.evaluate(() => document.addEventListener("click", (e) => e.target.closest("a[href^='sms:']") && e.preventDefault(), true));
-    await sms.click();
-    ok(await form.getByText("Sent from your phone.").isVisible(), `${w}: success after the tap`);
+    // The office line takes calls only: phones send the request by email, never by text.
+    ok((await page.locator("a[href^='sms:']").count()) === 0, `${w}: no sms links on the page`);
+    const mail = form.getByRole("link", { name: "Email my request" });
+    const href = await mail.getAttribute("href");
+    ok(href?.startsWith("mailto:info@clhibbard.com?subject=Service%20request&body=Service%20request"), `${w}: mailto link`);
+    ok(await form.getByRole("button", { name: "Copy my request" }).isVisible(), `${w}: copy button`);
+    ok(!(await form.getByText("Your email is ready to send.").isVisible()), `${w}: no success before the tap`);
+    await page.evaluate(() => document.addEventListener("click", (e) => e.target.closest("a[href^='mailto:']") && e.preventDefault(), true));
+    await mail.click();
+    ok(await form.getByText("Your email is ready to send.").isVisible(), `${w}: success after the tap`);
   } else {
     ok(await form.getByRole("button", { name: "Copy my request" }).isVisible(), `${w}: copy button`);
     const mail = await form.getByRole("link", { name: "Email my request" }).getAttribute("href");
